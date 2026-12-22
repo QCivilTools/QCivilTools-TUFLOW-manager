@@ -1,0 +1,36 @@
+[general]
+name=QCT TUFLOW Manager
+qgisMinimumVersion=3.16
+qgisMaximumVersion=4.99.0
+description=Builds and runs TUFLOW HPC flood models from QGIS: project folders, DEM, TUFLOW GIS layers, materials and boundary files, control files, test and full runs with a live log. Part of the QCivilTools suite.
+version=0.0.1
+author=Dat Vu
+email=datmast@gmail.com
+homepage=https://github.com/QCivilTools/QCivilTools-TUFLOW-manager
+tracker=https://github.com/QCivilTools/QCivilTools-TUFLOW-manager/issues
+repository=https://github.com/QCivilTools/QCivilTools-TUFLOW-manager
+
+about=Registers under QCivilTools > TUFLOW Manager. QCT TUFLOW Manager builds a ready-to-run TUFLOW HPC 2D flood model in eight steps, in one window that keeps the QGIS map usable.
+    Model Builder tab: New Project creates the TUFLOW folder tree (runs, model/gis, model/grid, bc_dbase, results, check), a QGIS project (.qgz) for the model and a settings file (.tpmaker); Open Project continues a saved project; Save stores all settings.
+    1 Project: active project, model CRS (change it at any time), folder tree, TUFLOW exe (pick a file or search a Releases folder).
+    2 Import DEM: pick a GeoTIFF, load and zoom to it, warning for tiled GeoTIFFs that TUFLOW cannot read.
+    3 GIS Layers: create 2d_loc_L, 2d_code_R, 2d_mat_R, 2d_bc_L and optional 2d_rf_R and 2d_po_P in the model CRS, digitise in QGIS, save as shapefiles with only the TUFLOW fields.
+    4 CSV Files: materials.csv from 16 land uses with editable Manning's n; flow, water level and rainfall boundaries with simple time series and bc_dbase.csv.
+    5 Grid & Sim: tutorial (licence-free) mode, end time, solution scheme, timesteps, CPU or GPU, cell size and grid extent with cell count, map output types and interval.
+    6 Control Files: preview, edit and save the .tcf, .tgc and .tbc.
+    7 File Editor: edit and save every project file with simple checks.
+    8 Run & Log: generate all files, pre-run checks (boundary names in 2d_bc_L against bc_dbase.csv, missing files), TUFLOW test mode and full run with live colour-coded output from the TUFLOW log, stop, and a .tlf viewer that jumps to errors and warnings.
+    Log tab: time-stamped activity log (INFO, WARNING, ERROR) with Clear, Copy and Save. Help panel on the right for every tab and step, can be hidden.
+    On close you choose to keep or remove the layers the tool added, and can save the project settings; the next open starts fresh.
+    About tab: introduction to QCivilTools and the list of QCivilTools tools; from this tab the plugin can install and update other QCivilTools tools from their QCivilTools pages on GitHub. It always asks first, downloads over HTTPS from GitHub only, checks the download, keeps the replaced copy as a backup, offers released versions only unless you tick Include test versions, and never installs Python packages.
+    TUFLOW itself is not included: it must be installed and licensed from TUFLOW Products (tutorial models run without a licence). Runs use Windows batch files, so running needs Windows; building the model works on any system.
+
+changelog=0.0.1 - QCT TUFLOW Manager (previously QCT TUFLOW Project Maker). One window with Model Builder, Log and About tabs and a Help panel that follows the selected step; listed once under the QCivilTools menu and toolbar (the separate TUFLOW Project Maker menu, toolbar, About box and Uninstall entry are gone; uninstall from Plugins > Manage and Install Plugins). New Project works again (its form did not open). Every message, saved file, created layer and run result is written to the Log tab. Opening the model's QGIS project warns first when the current project has unsaved changes. On close: stop a running simulation, save the project settings, keep or remove the layers the tool added; the next open starts fresh. TUFLOW runs start without a shell. Shapefiles written with the current QGIS writer. QGIS 4 (Qt6) support. Standard QCivilTools logo (TUF). Licence GPL-3.0-or-later.
+
+tags=tuflow,hydraulic modelling,flood,flood modelling,2d,hpc,hydraulics,stormwater,civil engineering,model builder,QCivilTools
+category=Plugins
+icon=icon.png
+experimental=True
+deprecated=False
+server=False
+hasProcessingProvider=no

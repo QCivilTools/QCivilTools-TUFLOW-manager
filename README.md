@@ -52,7 +52,10 @@ keep or remove the layers the tool added. The next open starts fresh.
 
 ## Install
 
-Download the ZIP for the version you want and use QGIS
+Latest version: **0.0.1** (test version):
+[QCT-TUFLOW-Manager-0_0_1.zip](https://github.com/QCivilTools/QCivilTools-TUFLOW-manager/raw/main/QCT-TUFLOW-Manager-0_0_1.zip)
+
+Download the ZIP and use QGIS
 **Plugins > Manage and Install Plugins > Install from ZIP**, or install it
 from the About tab of any QCivilTools tool or the QCivilTools GitHub Plugin
 Manager.
